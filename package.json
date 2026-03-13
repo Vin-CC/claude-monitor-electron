@@ -1,0 +1,59 @@
+{
+  "name": "claude-monitor",
+  "version": "1.0.0",
+  "description": "Self-hosted Claude API credits monitoring — system tray app",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "tsc -p tsconfig.node.json && vite build",
+    "dist": "npm run build && electron-builder",
+    "start": "electron .",
+    "icons": "node scripts/create-icons.js"
+  },
+  "build": {
+    "appId": "com.vincc.claude-monitor",
+    "productName": "Claude Monitor",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "assets/icon.png"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    }
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "monitor",
+    "credits"
+  ],
+  "author": "Vin-CC",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^9.0.0",
+    "chart.js": "^4.0.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.0.0",
+    "cross-env": "^7.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "wait-on": "^7.0.0"
+  }
+}
